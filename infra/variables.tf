@@ -8,10 +8,16 @@ variable "region" {
   default = "europe-west1"
 }
 
-variable "budget_amount_usd" {
+variable "budget_amount" {
   type        = string
-  description = "Budget alert amount in USD. A BACKSTOP, not a cap."
+  description = "Budget alert amount. A BACKSTOP, not a cap. Must be in the billing account's currency."
   default     = "5"
+}
+
+variable "budget_currency" {
+  type        = string
+  description = "Must match the billing account currency (verified GBP for 0160F4-...)."
+  default     = "GBP"
 }
 
 variable "deploy_run" {

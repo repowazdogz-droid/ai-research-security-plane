@@ -14,10 +14,11 @@ resource "google_billing_budget" "arsp" {
     projects = ["projects/${google_project.arsp.number}"]
   }
 
+  # Currency MUST match the billing account's currency (GBP here) or the API returns 400.
   amount {
     specified_amount {
-      currency_code = "USD"
-      units         = var.budget_amount_usd
+      currency_code = var.budget_currency
+      units         = var.budget_amount
     }
   }
 

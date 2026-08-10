@@ -29,9 +29,14 @@ provider "google" {
 }
 
 # Main provider: scoped to the project we create.
+# user_project_override + billing_project send the X-Goog-User-Project header so APIs that
+# require a quota project (billingbudgets) attribute quota to our project rather than to
+# Google's default consumer project. Without this the budget create returns SERVICE_DISABLED.
 provider "google" {
-  project = google_project.arsp.project_id
-  region  = var.region
+  project               = google_project.arsp.project_id
+  region                = var.region
+  billing_project       = google_project.arsp.project_id
+  user_project_override = true
 }
 
 resource "random_id" "suffix" {
