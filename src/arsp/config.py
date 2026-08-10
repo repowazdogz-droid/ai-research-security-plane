@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     token_ttl_seconds: int = Field(default=300, ge=1, le=3600)
     signing_key_path: Path = REPO_ROOT / "run" / "keys" / "gateway.ed25519"
     artifact_signing_key_path: Path = REPO_ROOT / "run" / "keys" / "artifact.ed25519"
+    # Verification uses the PUBLIC key only. On the serving path this is delivered out-of-band
+    # (Secret Manager / a read-only mount); the verifier must NEVER hold or mint the private key.
+    artifact_verify_pubkey_path: Path = REPO_ROOT / "run" / "keys" / "artifact.pub"
 
     # --- artifact store ---
     registry_dir: Path = REPO_ROOT / "run" / "registry"

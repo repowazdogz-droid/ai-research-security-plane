@@ -40,7 +40,14 @@ from safetensors.torch import load as safetensors_load_bytes
 from safetensors.torch import save_file as safetensors_save_file
 
 from arsp.config import settings
-from arsp.identity import _b64d, _b64e, load_or_create_key
+from arsp.identity import (
+    IdentityError,
+    _b64d,
+    _b64e,
+    load_or_create_key,
+    load_public_key,
+    write_public_key,
+)
 from arsp.telemetry import security_event
 
 SAFETENSORS_MAGIC_MAX_HEADER = 100_000_000
@@ -107,7 +114,11 @@ def publish(
         artifact_format="safetensors",
         created_at=datetime.now(UTC).isoformat(),
     )
-    sig = _artifact_key().sign(manifest.canonical())
+    signing_key = _artifact_key()
+    # Export the public half so verifiers (including the container) can check without ever
+    # touching the private key. In production this file is delivered via Secret Manager.
+    write_public_key(signing_key, settings.artifact_verify_pubkey_path)
+    sig = signing_key.sign(manifest.canonical())
     manifest_path.write_text(
         json.dumps(
             {"manifest": json.loads(manifest.canonical()), "signature": _b64e(sig)},
@@ -139,8 +150,14 @@ def _read_manifest(manifest_path: Path) -> Manifest:
         artifact_format=m["artifact_format"],
         created_at=m["created_at"],
     )
+    # Verify with the PUBLIC key only, loaded from the out-of-band verification path. If the
+    # pubkey is absent the verifier fails closed (IdentityError) rather than minting trust.
     try:
-        _artifact_key().public_key().verify(_b64d(doc["signature"]), manifest.canonical())
+        pubkey = load_public_key(settings.artifact_verify_pubkey_path)
+    except IdentityError as exc:
+        raise IntegrityError(f"cannot verify {manifest_path.name}: {exc}") from exc
+    try:
+        pubkey.verify(_b64d(doc["signature"]), manifest.canonical())
     except InvalidSignature as exc:
         raise IntegrityError(
             f"manifest signature invalid for {manifest_path.name}: the manifest was altered"

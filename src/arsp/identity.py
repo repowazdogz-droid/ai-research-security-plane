@@ -45,6 +45,22 @@ def _b64d(s: str) -> bytes:
     return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
 
 
+def load_public_key(path: Path) -> Ed25519PublicKey:
+    """Load a raw ed25519 PUBLIC key. Raises if absent — the verifier must fail closed rather
+    than fabricate trust material."""
+    if not path.exists():
+        raise IdentityError(
+            f"verification public key not found at {path}: refusing to verify without it"
+        )
+    return Ed25519PublicKey.from_public_bytes(path.read_bytes())
+
+
+def write_public_key(private_key: Ed25519PrivateKey, path: Path) -> None:
+    """Publish the public half of a signing key to ``path`` for distribution to verifiers."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(private_key.public_key().public_bytes_raw())
+
+
 def load_or_create_key(path: Path) -> Ed25519PrivateKey:
     """Load an ed25519 private key, creating one on first use.
 

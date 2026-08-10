@@ -17,6 +17,8 @@ from arsp.artifact import IntegrityError, load_verified, publish
 def registry(tmp_path, monkeypatch):
     monkeypatch.setattr(art.settings, "registry_dir", tmp_path / "registry")
     monkeypatch.setattr(art.settings, "artifact_signing_key_path", tmp_path / "art.ed25519")
+    # Isolate the verification pubkey to tmp so tests never clobber the real run/keys/artifact.pub.
+    monkeypatch.setattr(art.settings, "artifact_verify_pubkey_path", tmp_path / "art.pub")
     (tmp_path / "registry").mkdir()
     tensors = {"w": torch.ones(4, 4), "b": torch.zeros(4)}
     w, m = publish("m", "v1", tensors, registry_dir=tmp_path / "registry")
@@ -62,3 +64,14 @@ def test_gate_off_accepts_tampered_bytes(registry, monkeypatch):
     monkeypatch.setattr(art.settings, "disable_integrity_gate", True)
     sd = load_verified(w, m)  # no exception == insecure path confirmed reachable
     assert set(sd) == {"w", "b"}
+
+
+@pytest.mark.negative_control
+def test_verifier_fails_closed_without_pubkey(registry, monkeypatch, tmp_path):
+    """If the verification public key is absent, the gate must REFUSE, not mint a fresh key.
+    This is the bug the container test caught: load_or_create on the verify path would have
+    silently fabricated trust material."""
+    w, m = registry
+    monkeypatch.setattr(art.settings, "artifact_verify_pubkey_path", tmp_path / "nonexistent.pub")
+    with pytest.raises(IntegrityError, match="cannot verify"):
+        load_verified(w, m)
