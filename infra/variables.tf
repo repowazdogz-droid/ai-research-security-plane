@@ -34,5 +34,5 @@ variable "run_image" {
 
 variable "notification_email" {
   type    = string
-  default = "repowazdogz@gmail.com"
+  default = "alerts@example.com"
 }

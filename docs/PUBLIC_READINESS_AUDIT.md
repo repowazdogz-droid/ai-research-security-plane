@@ -11,7 +11,7 @@ Run before any decision to make this repository public. Date: 2026-08-11.
 | Private keys committed (`.ed25519`, `.pem`, `.key`) | **CLEAN** — none tracked; `run/` is gitignored |
 | `run/` (keys, registry, audit logs) ignored | **CLEAN** — confirmed via `git check-ignore` |
 | `terraform.tfvars` (holds billing account) tracked | **CLEAN** — gitignored |
-| Local path leakage (`/Users/warre`) in tracked files | **CLEAN** — 0 matches |
+| Local absolute-path leakage in tracked files | **CLEAN** — 0 matches |
 | `TODO`/`FIXME`/`XXX`/`HACK` in tracked source | **CLEAN** — none |
 | Reproducibility (`pytest`) | **CLEAN** — 24/24 pass |
 | Overclaims | **CLEAN** — every CV-facing claim audited in `docs/EVIDENCE.md`; negative results and the NOT-ESTABLISHED item preserved |
@@ -21,9 +21,8 @@ Run before any decision to make this repository public. Date: 2026-08-11.
 1. **Billing account ID** (`0160F4-…`) appeared in 3 tracked files. Replaced with
    `BILLING-ACCOUNT-ID`. A billing account ID is not a credential on its own, but it identifies the
    owner's account and does not belong in a public repo.
-2. **Personal GCP account email** (`omegaprotocol87@…`) appeared in 3 tracked files. Replaced with
-   `<gcp-account-owner>`. This is a different address from the public contact on the CV and should
-   not be public.
+2. **Personal GCP account email** appeared in 3 tracked files. Replaced with `<gcp-account-owner>`.
+   This was a different address from the public contact on the CV and should not be public.
 3. **LICENSE** was declared MIT in `README.md` and `pyproject.toml` but the file was missing. Added.
 
 ## Left as-is, deliberately
@@ -31,8 +30,7 @@ Run before any decision to make this repository public. Date: 2026-08-11.
 - The **deleted project id/number** (`arsp-29979e`, `647511351115`) remain in evidence files. The
   project no longer exists, so they identify nothing; removing them would weaken the evidence trail
   (they let a reader match the narrative to the log excerpts).
-- The commit author is `Warren Smith <repowazdogz@gmail.com>`, which is the public GitHub identity
-  already on the CV. No change needed.
+- The commit author is Warren Smith's public GitHub identity, already on the CV. No change needed.
 
 ## Residual note
 
