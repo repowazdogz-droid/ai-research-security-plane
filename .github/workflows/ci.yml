@@ -1,0 +1,27 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Set up Python
+        run: uv venv --python 3.13 .venv
+      - name: Install
+        run: uv pip install --python .venv/bin/python -e ".[dev]" scikit-learn==1.8.0
+      - name: Lint
+        run: .venv/bin/ruff check src/ tests/ attacks/ ml/ service/
+      - name: Type check
+        run: .venv/bin/mypy src/arsp
+      - name: Security (bandit)
+        run: .venv/bin/bandit -r src/ -ll -q
+      - name: Tests
+        run: .venv/bin/python -m pytest -q
+      - name: Attack suite (evidence reproduces)
+        run: |
+          PYTHONPATH=src .venv/bin/python ml/train.py
+          PYTHONPATH=src .venv/bin/python attacks/backdoor_implant.py
+          .venv/bin/python attacks/run_artifact_attacks.py
+          PYTHONPATH=src:. .venv/bin/python attacks/composition_exfil.py
+          PYTHONPATH=src:. .venv/bin/python attacks/evaluate_detection.py

@@ -6,7 +6,7 @@ import time
 
 import pytest
 
-from arsp.identity import CapabilityToken, IdentityError, TokenService
+from arsp.identity import IdentityError, TokenService
 
 
 @pytest.fixture

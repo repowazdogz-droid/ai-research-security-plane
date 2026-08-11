@@ -43,7 +43,6 @@ def test_tampered_bytes_refused(registry):
 
 def test_tampered_manifest_refused(registry):
     w, m = registry
-    doc = m.read_text().replace('"size_bytes"', '"size_bytes_x"', 1)
     # corrupt the manifest so its signature no longer matches
     import json
 
