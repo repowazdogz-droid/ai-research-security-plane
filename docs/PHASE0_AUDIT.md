@@ -13,7 +13,7 @@ load-bearing here; see "Instrument note" below for a case where it changed the a
 | Capability | Probe | Result |
 |---|---|---|
 | Container runtime | `docker run --rm alpine:3.20` | **WORKS.** OrbStack 2.1.2, Docker server 29.4.0, 16 CPU / 16 GB. Daemon was stopped; started during audit. |
-| GCP CLI + auth | `gcloud auth list`, `projects list`, `beta billing accounts list` | **WORKS.** SDK 568.0.0. Active account `<gcp-account-owner>`. Billing account `BILLING-ACCOUNT-ID` **OPEN**. Two existing projects (`omega-intelligence-496613`, `gen-lang-client-…`). ADC present. |
+| GCP CLI + auth | `gcloud auth list`, `projects list`, `beta billing accounts list` | **WORKS.** SDK 568.0.0. Active account `<gcp-account-owner>`. Billing account `BILLING-ACCOUNT-ID` **OPEN**. Two existing unrelated projects (redacted). ADC present. |
 | IaC | `tofu` on PATH | **OpenTofu present.** `terraform` absent. **Zero `.tf` files exist anywhere in `$HOME`.** |
 | Kubernetes | `kubectl` present; `kind`/`minikube`/`k3d`/`helm` | `kubectl` binary only. **No local cluster tooling.** No cluster to talk to. |
 | Policy engine | `opa` on PATH; `cedar-spec` repo cloned | OPA present. Cedar available as source (prior upstream contribution). |
@@ -23,7 +23,7 @@ load-bearing here; see "Instrument note" below for a case where it changed the a
 | OpenTelemetry | import probe on both interpreters | **Absent.** Only vendored copies inside unrelated third-party venvs. |
 | Supply-chain tooling | `cosign`, `syft` on PATH | Present. Useful for Phase 4 artifact signing / SBOM. |
 | Static analysis | `semgrep`, `bandit`, `mypy`, `pytest` present; `ruff` absent | Adequate for Phase 10 after adding `ruff`. |
-| Secrets | Doppler (project `omega`, config `dev`) | Present per prior work; **not** used for this project — GCP Secret Manager is the role-relevant surface. |
+| Secrets | Doppler (a secrets manager) | Present per prior work; **not** used for this project — GCP Secret Manager is the role-relevant surface. |
 
 ## 2. Portfolio: what can be reused rather than duplicated
 

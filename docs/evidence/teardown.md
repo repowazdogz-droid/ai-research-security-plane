@@ -9,7 +9,7 @@ Executed 2026-08-11. All GCP resources removed.
   gcloud-created resources tofu did not track: the private DNS zone, the caller-ok/caller-bad
   service accounts, and the Cloud Run caller job.
 - The billing budget (which lives on the billing account) went with the project.
-- ADC quota project and gcloud config restored to `omega-intelligence-496613`.
+- ADC quota project and gcloud config restored to the original project.
 
 Net GCP spend for the project: effectively £0. Every resource was free-tier or scale-to-zero;
 the deployment lived for well under an hour of active use. The architectural bound
