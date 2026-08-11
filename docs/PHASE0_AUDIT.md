@@ -13,7 +13,7 @@ load-bearing here; see "Instrument note" below for a case where it changed the a
 | Capability | Probe | Result |
 |---|---|---|
 | Container runtime | `docker run --rm alpine:3.20` | **WORKS.** OrbStack 2.1.2, Docker server 29.4.0, 16 CPU / 16 GB. Daemon was stopped; started during audit. |
-| GCP CLI + auth | `gcloud auth list`, `projects list`, `beta billing accounts list` | **WORKS.** SDK 568.0.0. Active account `omegaprotocol87@gmail.com`. Billing account `0160F4-3C178B-52B09F` **OPEN**. Two existing projects (`omega-intelligence-496613`, `gen-lang-client-…`). ADC present. |
+| GCP CLI + auth | `gcloud auth list`, `projects list`, `beta billing accounts list` | **WORKS.** SDK 568.0.0. Active account `<gcp-account-owner>`. Billing account `BILLING-ACCOUNT-ID` **OPEN**. Two existing projects (`omega-intelligence-496613`, `gen-lang-client-…`). ADC present. |
 | IaC | `tofu` on PATH | **OpenTofu present.** `terraform` absent. **Zero `.tf` files exist anywhere in `$HOME`.** |
 | Kubernetes | `kubectl` present; `kind`/`minikube`/`k3d`/`helm` | `kubectl` binary only. **No local cluster tooling.** No cluster to talk to. |
 | Policy engine | `opa` on PATH; `cedar-spec` repo cloned | OPA present. Cedar available as source (prior upstream contribution). |

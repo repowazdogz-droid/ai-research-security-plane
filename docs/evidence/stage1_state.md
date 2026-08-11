@@ -1,6 +1,6 @@
 # Stage 1 deployed-state evidence — captured 2026-08-10T22:22:38Z
 
-Project: arsp-29979e (number 647511351115), billing GBP account 0160F4-3C178B-52B09F
+Project: arsp-29979e (number 647511351115), billing GBP account BILLING-ACCOUNT-ID
 
 ## Service accounts (workload identity, gap #3)
 EMAIL                                               DISPLAY NAME
@@ -15,7 +15,7 @@ roles/compute.instanceGroupManagerServiceAgent -> serviceAccount:647511351115@cl
 roles/compute.serviceAgent -> serviceAccount:service-647511351115@compute-system.iam.gserviceaccount.com
 roles/containerregistry.ServiceAgent -> serviceAccount:service-647511351115@containerregistry.iam.gserviceaccount.com
 roles/editor -> serviceAccount:647511351115-compute@developer.gserviceaccount.com
-roles/owner -> user:omegaprotocol87@gmail.com
+roles/owner -> user:<gcp-account-owner>
 roles/pubsub.serviceAgent -> serviceAccount:service-647511351115@gcp-sa-pubsub.iam.gserviceaccount.com
 roles/run.serviceAgent -> serviceAccount:service-647511351115@serverless-robot-prod.iam.gserviceaccount.com
 

@@ -22,7 +22,7 @@ testing easier.
 | 2 | tampered artifact → gate fails, no inference | **PASS** | revision `modelsvc-00002-nvd` `Ready=False`; Cloud Run logs carry the gate's own message: *"no verified model loaded: artifact digest mismatch … manifest says b512a520… bytes hash to 44c15800…"* |
 | 3 | inference unreachable when verification fails | **PASS** | the tampered revision returns 503 on every `/healthz`; it never received traffic — the clean revision kept serving |
 | 4 | public / unauthenticated caller denied | **PASS** | from the laptop, `/healthz` returns **404** both unauthenticated and with a valid identity token — internal ingress blocks the external path before auth is even considered |
-| 5 | audit logs identify identity + resource | **PASS (admin plane)** | Admin Activity logs show `omegaprotocol87@gmail.com` performing `ReplaceService` and `SetIamPolicy` on `modelsvc` |
+| 5 | audit logs identify identity + resource | **PASS (admin plane)** | Admin Activity logs show `<gcp-account-owner>` performing `ReplaceService` and `SetIamPolicy` on `modelsvc` |
 
 ## What was demonstrated only at the IAM layer (weaker than a live HTTP check)
 

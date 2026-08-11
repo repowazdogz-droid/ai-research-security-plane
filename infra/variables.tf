@@ -1,6 +1,6 @@
 variable "billing_account" {
   type        = string
-  description = "Cloud Billing account ID to link (format 0160F4-3C178B-52B09F)."
+  description = "Cloud Billing account ID to link (format BILLING-ACCOUNT-ID)."
 }
 
 variable "region" {
