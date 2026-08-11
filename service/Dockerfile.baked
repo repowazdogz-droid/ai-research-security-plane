@@ -1,0 +1,8 @@
+# Cloud Run image: extends the base modelsvc with a baked-in model artifact at /models.
+# ARG BAKE_DIR selects clean vs tampered artifacts. The pubkey ships at /models/artifact.pub
+# (in production this arrives via Secret Manager; baked here only to keep the demo self-contained).
+ARG BASE
+FROM ${BASE}
+ARG BAKE_DIR
+COPY --chown=appuser:appuser ${BAKE_DIR}/ /models/
+ENV ARSP_ARTIFACT_VERIFY_PUBKEY_PATH=/models/artifact.pub
